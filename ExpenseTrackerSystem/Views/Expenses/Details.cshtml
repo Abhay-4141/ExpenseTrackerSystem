@@ -1,0 +1,47 @@
+﻿@model IEnumerable<ExpenseTrackerSystem.Models.Expense>
+
+
+@{
+    ViewBag.Title = "Expenses List";
+}
+
+<div class="container mt-4">
+    <h2 class="text-center text-primary mb-4">💰 Expense Tracker</h2>
+
+    <table class="table table-hover shadow rounded">
+        <thead class="table-dark">
+            <tr>
+                <th>Title</th>
+                <th>Amount</th>
+                <th>Date</th>
+                <th>Category</th>
+                <th style="width: 200px;">Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>@item.category</td>
+                    <td>₹ @item.description</td>
+                    <td>@item.amount</td>
+                    <td>@item.date.ToString("dd-MMM-yyyy")</td>
+                  
+                    <td>
+                       
+                        @Html.ActionLink("Edit", "Edit", new { id = item.id }, new { @class = "btn btn-sm btn-warning me-1" })
+                        @Html.ActionLink("Delete", "Delete", new { id = item.id }, new { @class = "btn btn-sm btn-danger" })
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+
+    <div class="d-flex justify-content-between align-items-center mt-3">
+        <a href="@Url.Action("Create", "Expenses")" class="btn btn-success">➕ Add New Expense</a>
+
+        <div class="alert alert-primary shadow-sm mb-0">
+            <strong>Total Expenses: </strong> ₹ @Model.Sum(x => x.amount)
+        </div>
+    </div>
+</div>
