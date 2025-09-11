@@ -15,10 +15,10 @@ namespace ExpenseTrackerSystem.Controllers
         private ExpenseDBEntities2 db = new ExpenseDBEntities2();
 
         // GET: Expenses
-        public ActionResult Index()
-        {
-            return View(db.Expenses.ToList());
-        }
+        //public ActionResult Index()
+        //{
+        //    return View(db.Expenses.ToList());
+        //}
 
         // GET: Expenses/Details/5
         public ActionResult Details()
@@ -117,7 +117,7 @@ namespace ExpenseTrackerSystem.Controllers
             Expense expense = db.Expenses.Find(id);
             db.Expenses.Remove(expense);
             db.SaveChanges();
-            return RedirectToAction("Index");
+            return RedirectToAction("Details");
         }
 
         protected override void Dispose(bool disposing)
